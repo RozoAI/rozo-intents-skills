@@ -81,13 +81,23 @@ export async function createPayment(params: CreatePaymentParams): Promise<Paymen
     };
   }
 
+  if ((sourceToken === "EURC") !== (destToken === "EURC")) {
+    return { success: false, error: "EURC routes settle in EURC only." };
+  }
+  if (sourceToken === "USDT0" && (destToken !== "USDC" || ![1500, 8453, 900].includes(destChain))) {
+    return { success: false, error: "Stellar USDT0 settles in USDC on Stellar, Base or Solana." };
+  }
+  if (destToken === "USDT0" && (sourceChain === 999 || !["USDC", "USDT"].includes(sourceToken))) {
+    return { success: false, error: "This source is not available for Stellar USDT0 settlement." };
+  }
+
   const payload: Record<string, unknown> = {
     appId,
     type,
     orderId: orderId ?? randomUUID(),
     display: {
       title: "Payment",
-      currency: "USD",
+      currency: destToken === "EURC" ? "EUR" : "USD",
     },
     source: {
       chainId: sourceChain,
@@ -148,8 +158,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 
   if (!sourceChain || !sourceToken || !destChain || !destAddress || !destToken || !destAmount) {
     console.error(
-      "Usage: --source-chain <id|name> --source-token <USDC|USDT> --dest-chain <id|name> --dest-address <addr> --dest-token <USDC|USDT> --dest-amount <amount>\n" +
-      "Chain names: ethereum, arbitrum, base, bsc, polygon, solana, stellar"
+      "Usage: --source-chain <id|name> --source-token <USDC|USDT|EURC|USDT0> --dest-chain <id|name> --dest-address <addr> --dest-token <USDC|EURC|USDT0> --dest-amount <amount>\n" +
+      "Chain names: ethereum, arbitrum, base, bsc, polygon, solana, stellar, hyperevm"
     );
     process.exit(1);
   }

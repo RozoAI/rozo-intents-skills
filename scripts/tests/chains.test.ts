@@ -10,8 +10,8 @@ import {
 } from "../src/chains.js";
 
 describe("CHAINS", () => {
-  it("has all 7 supported chains", () => {
-    expect(Object.keys(CHAINS)).toHaveLength(7);
+  it("has all 8 supported chains", () => {
+    expect(Object.keys(CHAINS)).toHaveLength(8);
   });
 
   it("maps chain IDs to correct names", () => {
@@ -40,8 +40,8 @@ describe("CHAIN_NAME_TO_ID", () => {
 });
 
 describe("PAYIN_TOKENS", () => {
-  it("has USDC on all 7 chains", () => {
-    expect(Object.keys(PAYIN_TOKENS.USDC)).toHaveLength(7);
+  it("has USDC on all 8 chains", () => {
+    expect(Object.keys(PAYIN_TOKENS.USDC)).toHaveLength(8);
   });
 
   it("has USDT on 5 chains (no Base, no Stellar)", () => {
@@ -61,18 +61,16 @@ describe("PAYIN_TOKENS", () => {
 });
 
 describe("PAYOUT_TOKENS", () => {
-  it("has USDC on 7 payout chains (including Arbitrum)", () => {
-    expect(Object.keys(PAYOUT_TOKENS.USDC)).toHaveLength(7);
+  it("has USDC on 8 payout chains (including Arbitrum)", () => {
+    expect(Object.keys(PAYOUT_TOKENS.USDC)).toHaveLength(8);
     expect(PAYOUT_TOKENS.USDC[42161]).toBeDefined();
   });
 
-  it("has USDT on 4 EVM payout chains (no Base — API rejects USDT on 8453)", () => {
-    expect(Object.keys(PAYOUT_TOKENS.USDT)).toHaveLength(4);
-    expect(PAYOUT_TOKENS.USDT[1]).toBeDefined();
-    expect(PAYOUT_TOKENS.USDT[42161]).toBeDefined();
-    expect(PAYOUT_TOKENS.USDT[8453]).toBeUndefined();
-    expect(PAYOUT_TOKENS.USDT[56]).toBeDefined();
-    expect(PAYOUT_TOKENS.USDT[137]).toBeDefined();
+  it("restricts payouts to public tokens and the documented networks", () => {
+    expect(Object.keys(PAYOUT_TOKENS.USDT)).toHaveLength(0);
+    expect(Object.keys(PAYOUT_TOKENS.EURC).sort()).toEqual(["1500", "8453"]);
+    expect(Object.keys(PAYOUT_TOKENS.USDT0)).toEqual(["1500"]);
+    expect(PAYOUT_TOKENS.USDC[999]).toBeDefined();
   });
 
   it("has no USDT payout on Solana or Stellar", () => {
@@ -97,7 +95,7 @@ describe("getTokenAddress", () => {
 
   it("returns token info for Arbitrum payout", () => {
     expect(getTokenAddress(42161, "USDC", "payout")).not.toBeNull();
-    expect(getTokenAddress(42161, "USDT", "payout")).not.toBeNull();
+    expect(getTokenAddress(42161, "USDT", "payout")).toBeNull();
   });
 
   it("returns null for unsupported combo", () => {
@@ -125,11 +123,11 @@ describe("getChainName", () => {
 describe("isPayoutSupported", () => {
   it("returns true for supported combos", () => {
     expect(isPayoutSupported(8453, "USDC")).toBe(true);
-    expect(isPayoutSupported(1, "USDT")).toBe(true);
+    expect(isPayoutSupported(1, "USDT")).toBe(false);
     expect(isPayoutSupported(56, "USDC")).toBe(true);
-    expect(isPayoutSupported(56, "USDT")).toBe(true);
+    expect(isPayoutSupported(56, "USDT")).toBe(false);
     expect(isPayoutSupported(42161, "USDC")).toBe(true);
-    expect(isPayoutSupported(42161, "USDT")).toBe(true);
+    expect(isPayoutSupported(42161, "USDT")).toBe(false);
   });
 
   it("returns false for unsupported combos", () => {

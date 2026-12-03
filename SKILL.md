@@ -67,36 +67,22 @@ Both thresholds in `version.json` ship at zero. Always obtain a fresh dry-run qu
 | `create-payment.js` | send-payment | Create payment or dryrun for fee estimate |
 | `get-payment.js` | payment-status, send-payment | Poll payment status by ID, tx hash, or address+memo |
 | `parse-qr.js` | parse-qr, send-payment | Parse EIP-681, Solana Pay, Stellar URI, plain addresses |
-| `check-stellar-trustline.js` | send-payment | Verify USDC/EURC trustline on Stellar G-wallets |
+| `check-stellar-trustline.js` | send-payment | Verify USDC/EURC/USDT0 trustline on Stellar G-wallets |
 | `chains.js` | (shared) | Chain IDs, token addresses, decimals |
 
 ## Supported Chains
 
-### Pay-out (sending to)
+| Pay in | Supported public settlement |
+| --- | --- |
+| USDC on Ethereum, Arbitrum, Base, BNB Chain, Polygon, Solana, Stellar or HyperEVM | USDC on those eight chains |
+| USDT on Ethereum, Arbitrum, BNB Chain, Polygon or Solana | USDC on those eight chains |
+| EURC on Base or Stellar | EURC on Base or Stellar only |
+| Stellar USDT0 (beta) | USDC on Stellar, Base or Solana |
+| USDC on the seven non-HyperEVM networks above, or USDT on the five networks above | Stellar USDT0 (beta), recipient trustline required |
 
-| Chain | USDC | USDT |
-|---|:---:|:---:|
-| Ethereum | ✓ | ✓ |
-| Arbitrum | ✓ | ✓ |
-| Base | ✓ | — |
-| BSC | ✓ | ✓ |
-| Polygon | ✓ | ✓ |
-| Solana | ✓ | — |
-| Stellar | ✓ | — |
+Quote the exact pair. USDT settlement outside the Stellar USDT0 routes is private beta. Native ETH, BNB, POL and SOL use an invite-only merchant program. TRON USDT uses a separate two-step payment option. This stablecoin CLI does not create those orders or hosted Checkout-only routes.
 
-### Pay-in (paying from)
-
-| Chain | USDC | USDT |
-|---|:---:|:---:|
-| Ethereum | ✓ | ✓ |
-| Arbitrum | ✓ | ✓ |
-| Base | ✓ | — |
-| BSC | ✓ | ✓ |
-| Polygon | ✓ | ✓ |
-| Solana | ✓ | ✓ |
-| Stellar | ✓ | — |
-
-These tables can be stale — always verify with `--dryrun`.
+[Current API availability](https://docs.rozo.ai/start/supported-tokens-and-chains.md) · [Token contracts and Stellar issuers](https://docs.rozo.ai/start/token-contract-addresses.md)
 
 ## Source Chain Selection
 

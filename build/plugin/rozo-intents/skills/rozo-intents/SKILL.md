@@ -1,11 +1,7 @@
 ---
 name: rozo-intents
 description: >
-  Cross-chain crypto payments and bridging via Rozo. Send USDC/USDT across
-  Ethereum, Arbitrum, Base, BNB Chain (BSC), Polygon, Solana, and Stellar
-  (Base and Stellar are USDC-only; Solana receives USDC only but can pay in
-  USDT). On Stellar the trustline checker can also verify EURC trustlines;
-  EURC is trustline-verification only, never a payment token here.
+  Create USDC payment intents on Ethereum, Arbitrum, Base, BNB Chain, Polygon, Solana, Stellar and HyperEVM. Accept USDT pay-ins on supported networks, EURC on Base and Stellar, and the Stellar USDT0 beta.
   Use when the user asks to pay, send, transfer, or bridge crypto/USDC/USDT,
   check a wallet or USDC/USDT balance, check a crypto payment's status, or
   asks to parse a payment QR code. A bare address or transaction hash alone
@@ -37,9 +33,7 @@ metadata:
 
 # Rozo Cross-Chain Payments / Bridging
 
-Send cross-chain crypto payments and bridging via Rozo. Send USDC/USDT across
-Ethereum, Arbitrum, Base, BNB Chain (BSC), Polygon, Solana, and Stellar
-(Base and Stellar are USDC-only; Solana receives USDC only but can pay in USDT).
+Create USDC payment intents on Ethereum, Arbitrum, Base, BNB Chain, Polygon, Solana, Stellar and HyperEVM. Accept USDT pay-ins on supported networks, EURC on Base and Stellar, and the Stellar USDT0 beta.
 
 **Confirmation:** every payment, any amount, shows full details and waits
 for an explicit yes/no. Standing consent for intent creation ships OFF
@@ -80,31 +74,17 @@ Determine the user's intent and load the matching sub-skill:
 
 ## Supported Chains
 
-### Pay-Out (sending to)
+| Pay in | Supported public settlement |
+| --- | --- |
+| USDC on Ethereum, Arbitrum, Base, BNB Chain, Polygon, Solana, Stellar or HyperEVM | USDC on those eight chains |
+| USDT on Ethereum, Arbitrum, BNB Chain, Polygon or Solana | USDC on those eight chains |
+| EURC on Base or Stellar | EURC on Base or Stellar only |
+| Stellar USDT0 (beta) | USDC on Stellar, Base or Solana |
+| USDC on the seven non-HyperEVM networks above, or USDT on the five networks above | Stellar USDT0 (beta), recipient trustline required |
 
-| Chain | USDC | USDT |
-|-------|------|------|
-| Ethereum | Yes | Yes |
-| Arbitrum | Yes | Yes |
-| Base | Yes | No |
-| BSC | Yes | Yes |
-| Polygon | Yes | Yes |
-| Solana | Yes | No |
-| Stellar | Yes | No |
+Quote the exact pair. USDT settlement outside the Stellar USDT0 routes is private beta. Native ETH, BNB, POL and SOL use an invite-only merchant program. TRON USDT uses a separate two-step payment option. This stablecoin CLI does not create those orders or hosted Checkout-only routes.
 
-### Pay-In (paying from)
-
-| Chain | USDC | USDT |
-|-------|------|------|
-| Ethereum | Yes | Yes |
-| Arbitrum | Yes | Yes |
-| Base | Yes | No |
-| BSC | Yes | Yes |
-| Polygon | Yes | Yes |
-| Solana | Yes | Yes |
-| Stellar | Yes | No |
-
-Use a dry run to verify availability for a route the user requested. Report the API outcome.
+[Current API availability](https://docs.rozo.ai/start/supported-tokens-and-chains.md) · [Token contracts and Stellar issuers](https://docs.rozo.ai/start/token-contract-addresses.md)
 
 ## Runtime
 
@@ -142,7 +122,7 @@ Shared Node.js scripts in `scripts/dist/` (run with plain `node`):
 | Script | Purpose |
 |--------|---------|
 | `check-balance.js` | Fetch wallet balances via Rozo balance API |
-| `check-stellar-trustline.js` | Verify asset trustline (USDC/EURC) on Stellar G-wallets |
+| `check-stellar-trustline.js` | Verify asset trustline (USDC/EURC/USDT0) on Stellar G-wallets |
 | `create-payment.js` | Create a payment (or dryrun for fee estimate) via Rozo API |
 | `get-payment.js` | Get payment status by ID, tx hash, or address+memo |
 | `parse-qr.js` | Parse payment QR code URIs (EIP-681, Solana Pay, Stellar URI) |

@@ -1,9 +1,7 @@
 ---
 name: send-payment
 description: >
-  Send cross-chain crypto payments via Rozo API. Handles USDC and USDT
-  payouts across EVM chains (Ethereum, Arbitrum, Base, BSC, Polygon), Solana, and
-  Stellar (Base and Stellar are USDC-only; Solana receives USDC only but can pay in USDT). Use when user says
+  Create USDC payment intents on Ethereum, Arbitrum, Base, BNB Chain, Polygon, Solana, Stellar and HyperEVM. Accept USDT pay-ins on supported networks, EURC on Base and Stellar, and the Stellar USDT0 beta. Use when user says
   "pay", "send", "transfer", "payout" for crypto/USDC/USDT with crypto
   amounts, chain names, or wallet addresses — NOT for ordinary fiat
   payments or bank transfers. Also handles QR code screenshots containing
@@ -56,7 +54,7 @@ Extract from the user's message:
 - **Destination chain** — explicit name or detected from address
 - **Source wallet/chain** — where the user is paying from
 
-Do NOT ask the user which token. The token is auto-selected based on balance (see Step 4).
+Clarify any ambiguous settlement currency. Use Step 4 for source selection.
 
 **Amount limits:** Minimum $0.01, maximum $10,000 per transaction. If the amount is outside this range, inform the user and stop:
 > "Amount must be between $0.01 and $10,000."
@@ -80,12 +78,12 @@ Identify the destination chain from the address format:
 2. **Stellar G-wallet** — check asset trustline before proceeding:
    ```text
    ["scripts/dist/check-stellar-trustline.js", "--address", "<G_wallet_address>"]
-   ["scripts/dist/check-stellar-trustline.js", "--address", "<G_wallet_address>", "--asset", "EURC"]
+   ["scripts/dist/check-stellar-trustline.js", "--address", "<G_wallet_address>", "--asset", "<settlement_asset>"]
    ```
-   Default asset is USDC. Also supports EURC.
+   Pass the requested asset (USDC, EURC or USDT0).
    - If trustline exists → proceed normally
    - If trustline is missing → inform user and stop:
-     > "This Stellar address does not have a [USDC/EURC] trustline. The recipient must add the trustline before they can receive funds."
+     > "This Stellar address does not have a [USDC/EURC/USDT0] trustline. The recipient must add the trustline before they can receive funds."
 
 3. **Stellar C-wallet** — use `stellar_payin_contracts` intent:
    - The Rozo API will return a unique Soroban contract address (`receiverAddressContract`) and memo (`receiverMemoContract`)
@@ -122,22 +120,14 @@ Fetch all USDC and USDT balances for the user's wallet in a single call:
 
 The API auto-detects the chain type from the address and returns all token balances across all supported chains.
 
-**Token selection priority:**
-1. If USDC balance on the source chain is sufficient → use USDC
-2. If USDC is insufficient but USDT balance on the source chain is sufficient → use USDT
-3. If neither is sufficient → inform the user and stop
-
-**Note:** USDT payout is only supported on Ethereum, Arbitrum, BSC, and Polygon. Base is USDC-only (no USDT pay-in or pay-out). If the destination is Base, Solana, or Stellar and USDC is insufficient, inform the user that only USDC payouts are supported for that chain.
-
-After fetching, tell the user their balance:
-> "Your wallet has [X] USDC and [Y] USDT on [chain]. Using [token] for this payment."
+Honor the requested settlement asset. Select a source only from the valid pairs in `references/supported-chains.md`. For ordinary USDC settlement, prefer USDC and then eligible USDT. For EURC, use EURC. Confirm source balance with the user's wallet when the balance API omits the requested asset. Never substitute another destination token. For Stellar G-wallets verify the exact settlement asset trustline, including its listed issuer.
 
 ### Step 5: Fee Estimation & Confirmation (amount-dependent)
 
 Get a fresh quote with these arguments. For both the quote and creation, omit the optional memo flag and its value together when no destination memo applies:
 
 ```text
-["scripts/dist/create-payment.js", "--source-chain", "<chain_id_or_name>", "--source-token", "<USDC|USDT>", "--dest-chain", "<chain_id_or_name>", "--dest-address", "<address>", "--dest-token", "<USDC|USDT>", "--dest-amount", "<amount>", "--dest-memo", "<memo_if_stellar_c_wallet>", "--dryrun"]
+["scripts/dist/create-payment.js", "--source-chain", "<chain_id_or_name>", "--source-token", "<USDC|USDT|EURC|USDT0>", "--dest-chain", "<chain_id_or_name>", "--dest-address", "<address>", "--dest-token", "<USDC|EURC|USDT0>", "--dest-amount", "<amount>", "--dest-memo", "<memo_if_stellar_c_wallet>", "--dryrun"]
 ```
 
 Then present a full confirmation summary unless the user explicitly configured a positive threshold covering intent creation:
@@ -162,7 +152,7 @@ Proceed to Step 6 only with explicit confirmation or applicable standing consent
 ### Step 6: Create Payment
 
 ```text
-["scripts/dist/create-payment.js", "--source-chain", "<chain_id_or_name>", "--source-token", "<USDC|USDT>", "--dest-chain", "<chain_id_or_name>", "--dest-address", "<address>", "--dest-token", "<USDC|USDT>", "--dest-amount", "<amount>", "--dest-memo", "<memo_if_stellar_c_wallet>"]
+["scripts/dist/create-payment.js", "--source-chain", "<chain_id_or_name>", "--source-token", "<USDC|USDT|EURC|USDT0>", "--dest-chain", "<chain_id_or_name>", "--dest-address", "<address>", "--dest-token", "<USDC|EURC|USDT0>", "--dest-amount", "<amount>", "--dest-memo", "<memo_if_stellar_c_wallet>"]
 ```
 
 `--source-chain` and `--dest-chain` accept either numeric chain IDs (`8453`,
@@ -217,7 +207,7 @@ User: "Send 50 to GC56BXCNEWL6JSGKHD3RJ5HJRNKFEJQ53D3YY3SMD6XK7YPDI75BQ7FD"
 
 1. Detected Stellar G-wallet, amount 50
 2. Check USDC trustline → exists
-3. Fetch balance → auto-select USDC (Stellar only supports USDC payout)
+3. Fetch balance → auto-select USDC (the recipient requested USDC)
 4. Confirm and send
 
 ### Example 3: Ambiguous EVM address

@@ -1,8 +1,8 @@
 /**
  * Check if a Stellar G-wallet has a trustline for a given asset via the Horizon API.
- * Supports USDC (default) and EURC.
+ * Supports USDC (default), EURC and USDT0.
  */
-export type StellarAsset = "USDC" | "EURC";
+export type StellarAsset = "USDC" | "EURC" | "USDT0";
 export interface TrustlineResult {
     address: string;
     asset: StellarAsset;

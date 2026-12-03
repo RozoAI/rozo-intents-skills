@@ -221,7 +221,19 @@ describe("createPayment", () => {
     expect(result.statusCode).toBe(409);
   });
 
-  it("allows BSC USDT payout", async () => {
+  it.each([
+    [8453, "EURC", 1500, "USDC"],
+    [1, "USDC", 8453, "EURC"],
+    [1500, "USDT0", 1, "USDC"],
+    [999, "USDC", 1500, "USDT0"],
+    [56, "USDT", 56, "USDT"],
+  ] as const)("rejects an unsupported pair before making a request", async (sourceChain, sourceToken, destChain, destToken) => {
+    const result = await createPayment({ ...validParams, sourceChain, sourceToken, destChain, destToken });
+    expect(result.success).toBe(false);
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  it("allows BSC USDT pay-in to USDC", async () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
       status: 201,
@@ -233,14 +245,14 @@ describe("createPayment", () => {
       sourceToken: "USDT",
       destChain: 56,
       destAddress: TEST_EVM_ADDRESS_2,
-      destToken: "USDT",
+      destToken: "USDC",
       destAmount: "50.00",
     });
 
     expect(result.success).toBe(true);
     const body = JSON.parse(mockFetch.mock.calls[0][1].body);
     expect(body.source.tokenSymbol).toBe("USDT");
-    expect(body.destination.tokenSymbol).toBe("USDT");
+    expect(body.destination.tokenSymbol).toBe("USDC");
   });
 
   it("handles network error (fetch throws)", async () => {

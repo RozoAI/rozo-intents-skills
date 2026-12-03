@@ -1,13 +1,10 @@
 # rozo-intents
 
-Cross-chain crypto payments and bridging inside Claude Code. Send USDC/USDT
-across Ethereum, Arbitrum, Base, BSC, Polygon, Solana, and Stellar by just
-describing what you want in plain language — Rozo handles wallet detection,
-token selection, fee estimation, balance checks, and on-chain execution.
+Create USDC payment intents on Ethereum, Arbitrum, Base, BNB Chain, Polygon, Solana, Stellar and HyperEVM. Accept USDT pay-ins on supported networks, EURC on Base and Stellar, and the Stellar USDT0 beta. The skill quotes routes and presents funding instructions for authorization in your wallet.
 
 Built as a [Claude Code plugin](https://code.claude.com/docs/en/plugins.md).
 Powered by the [Rozo API](https://apidoc.rozo.ai/).
-Published on [ClawHub](https://clawhub.ai/plugins/rozo-intents).
+Published on [ClawHub](https://clawhub.ai/shawnmuggle/skills/rozo-intents-skills).
 
 ## Install
 
@@ -18,7 +15,7 @@ In Claude Code, run:
 /plugin install rozo-intents@rozo
 ```
 
-Or install via [ClawHub](https://clawhub.ai/plugins/rozo-intents) if you're
+Or install via [ClawHub](https://clawhub.ai/shawnmuggle/skills/rozo-intents-skills) if you're
 using an OpenClaw-compatible client.
 
 That's it. No API keys, no env vars — the Rozo APIs are public and
@@ -46,36 +43,24 @@ address?") always block regardless of amount — wrong chain = lost funds.
 
 ## Supported chains
 
-### Pay-out (sending to)
+| Pay in | Supported public settlement |
+| --- | --- |
+| USDC on Ethereum, Arbitrum, Base, BNB Chain, Polygon, Solana, Stellar or HyperEVM | USDC on those eight chains |
+| USDT on Ethereum, Arbitrum, BNB Chain, Polygon or Solana | USDC on those eight chains |
+| EURC on Base or Stellar | EURC on Base or Stellar only |
+| Stellar USDT0 (beta) | USDC on Stellar, Base or Solana |
+| USDC on the seven non-HyperEVM networks above, or USDT on the five networks above | Stellar USDT0 (beta), recipient trustline required |
 
-| Chain    | USDC | USDT |
-|----------|:----:|:----:|
-| Ethereum | ✓    | ✓    |
-| Arbitrum | ✓    | ✓    |
-| Base     | ✓    | ✓    |
-| BSC      | ✓    | ✓    |
-| Polygon  | ✓    | ✓    |
-| Solana   | ✓    | —    |
-| Stellar  | ✓    | —    |
+Quote the exact pair. USDT settlement outside the Stellar USDT0 routes is private beta. Native ETH, BNB, POL and SOL use an invite-only merchant program. TRON USDT uses a separate two-step payment option. This stablecoin CLI does not create those orders or hosted Checkout-only routes.
 
-### Pay-in (paying from)
-
-| Chain    | USDC | USDT |
-|----------|:----:|:----:|
-| Ethereum | ✓    | ✓    |
-| Arbitrum | ✓    | ✓    |
-| Base     | ✓    | —    |
-| BSC      | ✓    | ✓    |
-| Polygon  | ✓    | ✓    |
-| Solana   | ✓    | ✓    |
-| Stellar  | ✓    | —    |
+[Current API availability](https://docs.rozo.ai/start/supported-tokens-and-chains.md) · [Token contracts and Stellar issuers](https://docs.rozo.ai/start/token-contract-addresses.md)
 
 **Amount limits:** $0.01 min, $10,000 max per transaction. Payment type is
 `exactOut` by default — the recipient gets the exact amount. The quote provides the fee and total source amount.
 
 ## Links
 
-- ClawHub plugin page: <https://clawhub.ai/plugins/rozo-intents>
+- ClawHub plugin page: <https://clawhub.ai/shawnmuggle/skills/rozo-intents-skills>
 - Docs: <https://docs.rozo.ai>
 - API reference: <https://apidoc.rozo.ai>
 - Supported tokens & chains: <https://docs.rozo.ai/integration/api-doc/supported-tokens-and-chains>

@@ -48,7 +48,7 @@ If the user pastes a URI string, use it directly.
 Show the extracted fields:
 - **Address**: recipient wallet
 - **Chain**: detected chain (or ask if EVM)
-- **Token**: USDC/USDT if detected from contract address
+- **Token**: look up the exact token if detected from contract address
 - **Amount**: use `tokenAmount` (whole tokens, e.g. `1.5` USDC). The raw
   `amount` field is exactly what the URI says: EIP-681 writes base units
   (`uint256=1000000` is 1 USDC on Base, while BSC USDC/USDT use 18 decimals),

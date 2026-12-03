@@ -34,7 +34,16 @@ test("CLI quotes by default and commits the exact approved request only", () => 
     assert.equal(result.status, 1);
     assert.equal(result.request, undefined);
   }
-  assert.equal(run([...fields, ...consent, "--dryrun"]).request, undefined);
+  for (const quoteOnly of [["--dryrun"], ["--dryrun=true"], ["--dryrun=false"], ["--dryrun", "false"],
+    ["--dry-run"], ["--DRYRUN"]]) {
+    assert.equal(run([...fields, ...consent, ...quoteOnly]).request, undefined, quoteOnly.join(" "));
+  }
+  for (const repeat of [["--dest-amount", "99"], ["--dest-address", "other"], ["--confirm-quote", digest]]) {
+    const result = spawnSync(process.execPath, ["--import", preload, cli, ...fields, ...consent, ...repeat], { encoding: "utf8" });
+    assert.equal(result.status, 1, repeat.join(" "));
+    assert.equal(result.stderr.includes("more than once"), true);
+    assert.equal(result.stderr.includes("\"url\""), false, "no request may be sent");
+  }
   const live = run([...fields, ...consent]);
   assert.equal(live.status, 0);
   assert.equal(new URL(live.request.url).search, "");

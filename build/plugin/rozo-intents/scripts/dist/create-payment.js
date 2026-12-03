@@ -99,6 +99,17 @@ export async function createPayment(params) {
 // CLI entry point
 if (import.meta.url === `file://${process.argv[1]}`) {
     const args = process.argv.slice(2);
+    // Any spelling of a dry-run flag (--dryrun=true, --dry-run, --DRYRUN false)
+    // means quote only, so it can never be combined with a confirmed create.
+    const quoteOnly = args.some((arg) => /^--?dry-?run(=|$)/i.test(arg));
+    // A repeated flag is ambiguous: only its first value would be used, so a
+    // caller could be shown one value and send another. Refuse before any request.
+    const flagNames = args.filter((arg) => arg.startsWith("--")).map((arg) => arg.split("=")[0]);
+    const repeated = flagNames.find((name, i) => flagNames.indexOf(name) !== i);
+    if (repeated) {
+        console.error(`${repeated} was given more than once. Pass each flag once.`);
+        process.exit(1);
+    }
     const get = (flag) => {
         const idx = args.indexOf(flag);
         return idx !== -1 ? args[idx + 1] : undefined;
@@ -136,7 +147,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         destMemo: get("--dest-memo"),
         orderId: get("--order-id"),
         sourceAmount: get("--source-amount"),
-        dryrun: args.includes("--dryrun"),
+        dryrun: quoteOnly,
         confirmedQuote: get("--confirm-quote"),
     });
     console.log(JSON.stringify(result, null, 2));

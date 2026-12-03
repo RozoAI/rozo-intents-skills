@@ -1,10 +1,10 @@
 import { getTokenAddress, getChainName, isPayoutSupported, parseChain, } from "./chains.js";
-import { randomUUID } from "crypto";
+import { createHash, randomUUID } from "crypto";
 const API_BASE = "https://intentapiv4.rozo.ai/functions/v1/payment-api";
 const MIN_AMOUNT = 0.01;
 const MAX_AMOUNT = 10_000;
 export async function createPayment(params) {
-    const { appId = "rozoAgent", type = "exactOut", sourceChain, sourceToken, destChain, destAddress, destToken, destAmount, destMemo, orderId, sourceAmount, dryrun = false, } = params;
+    const { appId = "rozoAgent", type = "exactOut", sourceChain, sourceToken, destChain, destAddress, destToken, destAmount, destMemo, orderId, sourceAmount, confirmedQuote, dryrun, } = params;
     // Validate amount limits
     const amount = parseFloat(destAmount);
     if (isNaN(amount) || amount < MIN_AMOUNT || amount > MAX_AMOUNT) {
@@ -42,10 +42,11 @@ export async function createPayment(params) {
     if (destToken === "USDT0" && (sourceChain === 999 || !["USDC", "USDT"].includes(sourceToken))) {
         return { success: false, error: "This source is not available for Stellar USDT0 settlement." };
     }
+    const requestOrderId = orderId ?? randomUUID();
     const payload = {
         appId,
         type,
-        orderId: orderId ?? randomUUID(),
+        orderId: requestOrderId,
         display: {
             title: "Payment",
             currency: destToken === "EURC" ? "EUR" : "USD",
@@ -65,13 +66,19 @@ export async function createPayment(params) {
             ...(destMemo && { receiverMemo: destMemo }),
         },
     };
+    const requestBody = JSON.stringify(payload);
+    const digest = createHash("sha256").update(requestBody).digest("hex");
+    const creating = confirmedQuote !== undefined;
+    if (creating && (dryrun === true || confirmedQuote !== digest)) {
+        return { success: false, error: "Quote details changed or quote-only requested. Obtain a new quote." };
+    }
     let response;
     try {
-        const url = dryrun ? `${API_BASE}?dryrun=true` : API_BASE;
+        const url = creating ? API_BASE : `${API_BASE}?dryrun=true`;
         response = await fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
+            body: requestBody,
         });
     }
     catch (err) {
@@ -87,11 +94,22 @@ export async function createPayment(params) {
     if (!response.ok) {
         return { success: false, statusCode: response.status, error: body };
     }
-    return { success: true, payment: body };
+    return creating ? { success: true, payment: body } : { success: true, payment: body, confirmation: { orderId: requestOrderId, digest } };
 }
 // CLI entry point
 if (import.meta.url === `file://${process.argv[1]}`) {
     const args = process.argv.slice(2);
+    // Any spelling of a dry-run flag (--dryrun=true, --dry-run, --DRYRUN false)
+    // means quote only, so it can never be combined with a confirmed create.
+    const quoteOnly = args.some((arg) => /^--?dry-?run(=|$)/i.test(arg));
+    // A repeated flag is ambiguous: only its first value would be used, so a
+    // caller could be shown one value and send another. Refuse before any request.
+    const flagNames = args.filter((arg) => arg.startsWith("--")).map((arg) => arg.split("=")[0]);
+    const repeated = flagNames.find((name, i) => flagNames.indexOf(name) !== i);
+    if (repeated) {
+        console.error(`${repeated} was given more than once. Pass each flag once.`);
+        process.exit(1);
+    }
     const get = (flag) => {
         const idx = args.indexOf(flag);
         return idx !== -1 ? args[idx + 1] : undefined;
@@ -129,7 +147,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         destMemo: get("--dest-memo"),
         orderId: get("--order-id"),
         sourceAmount: get("--source-amount"),
-        dryrun: args.includes("--dryrun"),
+        dryrun: quoteOnly,
+        confirmedQuote: get("--confirm-quote"),
     });
     console.log(JSON.stringify(result, null, 2));
     if (!result.success)

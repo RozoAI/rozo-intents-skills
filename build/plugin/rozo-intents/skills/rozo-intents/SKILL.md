@@ -14,7 +14,7 @@ description: >
   ordinary fiat payments, bank transfers, or bank-account balance questions.
 metadata:
   author: rozo
-  version: 1.0.13
+  version: 1.0.14
   runtime: node
   permissions:
     network_endpoints:
@@ -38,6 +38,8 @@ Create USDC payment intents on Ethereum, Arbitrum, Base, BNB Chain, Polygon, Sol
 **Confirmation:** every payment, any amount, shows full details and waits
 for an explicit yes/no. Standing consent for intent creation ships OFF
 (thresholds `0` in `version.json`); it runs only if the user raises them.
+
+A quote-only request or a request to wait overrides every automation threshold. Return the dry-run estimate and stop. Creating an unsigned order requires the exact quoted fields, order ID and confirmation digest after approval. The calling agent checks consent. The digest binds the fields and does not authenticate the user.
 
 ## Before any payment
 

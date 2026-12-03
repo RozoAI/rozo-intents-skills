@@ -12,10 +12,15 @@ export interface CreatePaymentParams {
     orderId?: string;
     sourceAmount?: string;
     dryrun?: boolean;
+    confirmedQuote?: string;
 }
 export interface PaymentResponse {
     success: boolean;
     payment?: Record<string, unknown>;
+    confirmation?: {
+        orderId: string;
+        digest: string;
+    };
     statusCode?: number;
     error?: unknown;
 }

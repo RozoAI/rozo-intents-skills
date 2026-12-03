@@ -2,7 +2,7 @@
   "id": "rozo-intents",
   "name": "Rozo Intents",
   "description": "Create USDC payment intents on Ethereum, Arbitrum, Base, BNB Chain, Polygon, Solana, Stellar and HyperEVM. Accept USDT pay-ins on supported networks, EURC on Base and Stellar, and the Stellar USDT0 beta.",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "configSchema": {
     "type": "object",
     "additionalProperties": false,

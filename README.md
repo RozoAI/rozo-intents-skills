@@ -39,14 +39,7 @@ Once installed, ask Claude Code things like:
 
 The plugin auto-detects the wallet type, prefers USDC when the user doesn't
 specify, warns you if a Stellar G-wallet is missing a trustline for the
-asset, and picks a confirmation style based on amount:
-
-- **≤ $1 (default)** — silent auto-execute, one-line result report
-- **≤ $10 (default)** — narrated auto-execute, no yes/no prompt
-- **> $10** — full summary with a single yes/no confirmation
-
-Rozo charges **no fee** for transactions at or below the single-confirm
-threshold. Thresholds are configurable in `version.json`.
+asset, and requests confirmation before creating an intent by default. Both opt-in thresholds in `version.json` ship at zero. Always quote the current fee. The user separately verifies and authorizes funding in their wallet.
 
 Chain correctness questions (e.g. "which EVM chain for this `0x…`
 address?") always block regardless of amount — wrong chain = lost funds.
@@ -78,10 +71,7 @@ address?") always block regardless of amount — wrong chain = lost funds.
 | Stellar  | ✓    | —    |
 
 **Amount limits:** $0.01 min, $10,000 max per transaction. Payment type is
-`exactOut` by default — the recipient gets the exact amount. For
-transactions **above** the single-confirm threshold (default $10), the fee
-is added on top of the amount you send; for transactions at or below the
-threshold, the fee is $0.
+`exactOut` by default — the recipient gets the exact amount. The quote provides the fee and total source amount.
 
 ## Links
 

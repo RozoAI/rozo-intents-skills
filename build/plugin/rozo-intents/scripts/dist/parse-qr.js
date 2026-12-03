@@ -18,6 +18,8 @@ const EIP681_CHAIN_MAP = {
 // Known ERC-20 token contract → symbol mapping (lowercase).
 // Decimals match chains.ts; note the BSC tokens use 18, not 6.
 const EVM_TOKEN_CONTRACTS = {
+    "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42": { symbol: "EURC", chainId: 8453, decimals: 6 },
+    "0xb88339cb7199b77e23db6e890353e22632ba630f": { symbol: "USDC", chainId: 999, decimals: 6 },
     // USDC
     "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": { symbol: "USDC", chainId: 1, decimals: 6 },
     "0xaf88d065e77c8cc2239327c5edb3a432268e5831": { symbol: "USDC", chainId: 42161, decimals: 6 },

@@ -1,5 +1,5 @@
 export type ChainType = "evm" | "solana" | "stellar";
-export type TokenSymbol = "USDC" | "USDT";
+export type TokenSymbol = "USDC" | "USDT" | "EURC" | "USDT0";
 export type Direction = "payin" | "payout";
 export interface ChainInfo {
     name: string;

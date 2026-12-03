@@ -107,7 +107,7 @@ describe("createPayment", () => {
     expect(result.payment).toEqual({ id: "test-uuid", status: "payment_unpaid" });
 
     const call = mockFetch.mock.calls[0];
-    expect(call[0]).toBe("https://intentapiv4.rozo.ai/functions/v1/payment-api");
+    expect(call[0]).toBe("https://intentapiv4.rozo.ai/functions/v1/payment-api?dryrun=true");
 
     const body = JSON.parse(call[1].body);
     expect(body.appId).toBe("rozoAgent");

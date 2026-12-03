@@ -39,6 +39,8 @@ Create USDC payment intents on Ethereum, Arbitrum, Base, BNB Chain, Polygon, Sol
 for an explicit yes/no. Standing consent for intent creation ships OFF
 (thresholds `0` in `version.json`); it runs only if the user raises them.
 
+A quote-only request or a request to wait overrides every automation threshold. Return the dry-run estimate and stop. Creating an unsigned order requires the exact quoted fields, order ID and confirmation digest after approval. The calling agent checks consent. The digest binds the fields and does not authenticate the user.
+
 ## Before any payment
 
 **Crypto transfers are irreversible.** Before funding anything, restate and

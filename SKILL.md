@@ -3,6 +3,8 @@
 Cross-chain crypto payments and bridging via Rozo. Covers wallet detection,
 balance checks, QR parsing, payment creation, and status tracking.
 
+A quote-only request or a request to wait overrides every automation threshold. Return the dry-run estimate and stop. Creating an unsigned order requires the exact quoted fields, order ID and confirmation digest after approval. The calling agent checks consent. The digest binds the fields and does not authenticate the user.
+
 ## Runtime
 
 All `node scripts/dist/*.js` commands MUST run from the **plugin root**

@@ -5,7 +5,7 @@ import {
   parseChain,
   type TokenSymbol,
 } from "./chains.js";
-import { randomUUID } from "crypto";
+import { createHash, randomUUID } from "crypto";
 
 const API_BASE = "https://intentapiv4.rozo.ai/functions/v1/payment-api";
 const MIN_AMOUNT = 0.01;
@@ -24,11 +24,13 @@ export interface CreatePaymentParams {
   orderId?: string;
   sourceAmount?: string;
   dryrun?: boolean;
+  confirmedQuote?: string;
 }
 
 export interface PaymentResponse {
   success: boolean;
   payment?: Record<string, unknown>;
+  confirmation?: { orderId: string; digest: string };
   statusCode?: number;
   error?: unknown;
 }
@@ -46,7 +48,8 @@ export async function createPayment(params: CreatePaymentParams): Promise<Paymen
     destMemo,
     orderId,
     sourceAmount,
-    dryrun = false,
+    confirmedQuote,
+    dryrun,
   } = params;
 
   // Validate amount limits
@@ -91,10 +94,11 @@ export async function createPayment(params: CreatePaymentParams): Promise<Paymen
     return { success: false, error: "This source is not available for Stellar USDT0 settlement." };
   }
 
+  const requestOrderId = orderId ?? randomUUID();
   const payload: Record<string, unknown> = {
     appId,
     type,
-    orderId: orderId ?? randomUUID(),
+    orderId: requestOrderId,
     display: {
       title: "Payment",
       currency: destToken === "EURC" ? "EUR" : "USD",
@@ -115,13 +119,19 @@ export async function createPayment(params: CreatePaymentParams): Promise<Paymen
     },
   };
 
+  const requestBody = JSON.stringify(payload);
+  const digest = createHash("sha256").update(requestBody).digest("hex");
+  const creating = confirmedQuote !== undefined;
+  if (creating && (dryrun === true || confirmedQuote !== digest)) {
+    return { success: false, error: "Quote details changed or quote-only requested. Obtain a new quote." };
+  }
   let response: Response;
   try {
-    const url = dryrun ? `${API_BASE}?dryrun=true` : API_BASE;
+    const url = creating ? API_BASE : `${API_BASE}?dryrun=true`;
     response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: requestBody,
     });
   } catch (err) {
     return { success: false, error: `Network error: ${(err as Error).message}` };
@@ -138,7 +148,7 @@ export async function createPayment(params: CreatePaymentParams): Promise<Paymen
     return { success: false, statusCode: response.status, error: body };
   }
 
-  return { success: true, payment: body };
+  return creating ? { success: true, payment: body } : { success: true, payment: body, confirmation: { orderId: requestOrderId, digest } };
 }
 
 // CLI entry point
@@ -188,6 +198,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     orderId: get("--order-id"),
     sourceAmount: get("--source-amount"),
     dryrun: args.includes("--dryrun"),
+    confirmedQuote: get("--confirm-quote"),
   });
 
   console.log(JSON.stringify(result, null, 2));

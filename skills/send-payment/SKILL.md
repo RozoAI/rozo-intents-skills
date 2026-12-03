@@ -161,6 +161,8 @@ Proceed to Step 6 only with explicit confirmation or applicable standing consent
 `1500`, `900`) or lowercase chain names (`base`, `stellar`, `solana`,
 `ethereum`, `arbitrum`, `bsc`, `polygon`). Use whichever the user gave you.
 
+The digest binds the submitted order fields. Fees, expiry and the other side of an exact-in or exact-out quote can change at the service. Compare the returned order with the approved quote before opening a wallet. If any approved amount, fee, asset, network, recipient or required memo differs, or the quote expired, stop and obtain a fresh quote and approval.
+
 After success, show the payment ID, source network, asset, exact funding amount, deposit address, expiry if present, and the complete deposit memo when supplied.
 
 ### Step 7: Fund the payment

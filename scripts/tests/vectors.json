@@ -27,6 +27,15 @@
   }
  },
  {
+  "name": "EIP-681 official Base USDC contract names its network",
+  "uri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913/transfer?address=0x1111111111111111111111111111111111111111&uint256=1000000",
+  "draft": {
+   "n": "8453",
+   "a": "0x1111111111111111111111111111111111111111",
+   "m": "1"
+  }
+ },
+ {
   "name": "EIP-681 USDC on BNB Chain has 18 decimals",
   "uri": "ethereum:0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d@56/transfer?address=0x1111111111111111111111111111111111111111&uint256=2e18",
   "draft": {

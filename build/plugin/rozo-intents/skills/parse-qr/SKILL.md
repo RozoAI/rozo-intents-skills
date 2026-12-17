@@ -78,7 +78,7 @@ Accepted tokens: USDC on every supported network, EURC on Base and Stellar, USDT
 
 Show the extracted fields:
 - **Address**: recipient wallet
-- **Chain**: `chainId` when the code names it. If it is missing (a plain EVM address, or `ethereum:0x...` without `@chainId`), ask the user which network. Never guess a network.
+- **Chain**: `chainId` when the code names it. If it is missing (a plain EVM address, or `ethereum:<address>` without `@chainId`), ask the user which network. Never guess a network. A transfer code that names an official token contract already has its network: the parser returns it as `chainId`, because each of those contracts belongs to one network.
 - **Token**: `token` when the code names it
 - **Amount**: use `tokenAmount` (whole tokens, e.g. `1.5` USDC), already checked against the 0.01 to 10,000 limits. The raw `amount` is exactly what the URI says (EIP-681 writes base units). Never convert `amount` yourself. If there is no amount, ask the user for one in whole tokens with at most 6 decimals.
 - **Memo**: `memo` when present. It must be sent exactly as given.

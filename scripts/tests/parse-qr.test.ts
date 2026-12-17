@@ -164,8 +164,21 @@ describe("parseQR", () => {
   });
 
   describe("Solana Pay", () => {
-    it("parses a plain solana URI", () => {
-      expect(ok(`solana:${SOL}`)).toEqual({ type: "solana-pay", address: SOL, chainId: 900, raw: `solana:${SOL}` });
+    it("refuses a solana URI without spl-token as SOL, with or without amount", () => {
+      expect(refused(`solana:${SOL}`)).toMatchObject({ reason: "unsupported_token", name: "SOL" });
+      expect(refused(`solana:${SOL}?label=Shop`)).toMatchObject({ reason: "unsupported_token", name: "SOL" });
+      expect(ok(SOL)).toMatchObject({ type: "plain-address", chainId: 900 });
+    });
+
+    it("parses a USDC request without amount", () => {
+      expect(ok(`solana:${SOL}?spl-token=${SOL_USDC}`)).toEqual({
+        type: "solana-pay",
+        address: SOL,
+        chainId: 900,
+        token: "USDC",
+        tokenAddress: SOL_USDC,
+        raw: `solana:${SOL}?spl-token=${SOL_USDC}`,
+      });
     });
 
     it("parses a USDC transfer with label and message", () => {
@@ -222,6 +235,11 @@ describe("parseQR", () => {
         tokenAmount: "50",
         memo: "invoice-123",
       });
+    });
+
+    it("keeps a literal plus sign in a memo and decodes %20", () => {
+      expect(ok(`web+stellar:pay?destination=${XLM_G}&amount=1&${XLM_USDC}&memo=A+B`).memo).toBe("A+B");
+      expect(ok(`web+stellar:pay?destination=${XLM_G}&amount=1&${XLM_USDC}&memo=A%20B`).memo).toBe("A B");
     });
 
     it("checks the asset issuer", () => {

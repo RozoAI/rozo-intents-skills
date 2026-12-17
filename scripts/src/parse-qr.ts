@@ -402,7 +402,7 @@ function params(query: string): Map<string, string> | null {
     let v: string;
     try {
       k = decodeURIComponent(part.slice(0, i));
-      v = decodeURIComponent(part.slice(i + 1).replace(/\+/g, " "));
+      v = decodeURIComponent(part.slice(i + 1));
     } catch {
       return null;
     }
@@ -478,7 +478,8 @@ function parseSolanaPay(rest: string, raw: string): ParsedQR | Refusal {
   if (p.has("memo")) return refuse("memo");
   if (!onlyKeys(p, ["amount", "spl-token", "label", "message"])) return refuse("malformed");
   const mint = p.get("spl-token");
-  if (mint === undefined && p.has("amount")) return refuse("unsupported_token", "SOL");
+  // Without spl-token the code asks for SOL, with or without an amount.
+  if (mint === undefined) return refuse("unsupported_token", "SOL");
   if (mint !== undefined && mint === SOLANA_USDT) return refuse("unsupported_token", "USDT");
   if (mint !== undefined && mint !== SOLANA_USDC) return refuse("unknown_token");
   const amount = p.get("amount");
@@ -488,7 +489,8 @@ function parseSolanaPay(rest: string, raw: string): ParsedQR | Refusal {
     type: "solana-pay",
     address: r.address,
     chainId: 900,
-    ...(mint !== undefined ? { token: "USDC", tokenAddress: mint } : {}),
+    token: "USDC",
+    tokenAddress: mint,
     ...(amount !== undefined ? { amount, tokenAmount: r.tokenAmount } : {}),
     ...(p.has("label") ? { label: p.get("label") } : {}),
     ...(p.has("message") ? { message: p.get("message") } : {}),

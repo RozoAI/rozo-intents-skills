@@ -186,6 +186,11 @@
   "refuse": "unsupported_token"
  },
  {
+  "name": "Solana Pay SOL without amount",
+  "uri": "solana:AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9",
+  "refuse": "unsupported_token"
+ },
+ {
   "name": "Solana Pay unknown parameter",
   "uri": "solana:AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9?amount=1&spl-token=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&redirect=x",
   "refuse": "malformed"
@@ -203,6 +208,16 @@
    "a": "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H",
    "m": "7",
    "e": "12345"
+  }
+ },
+ {
+  "name": "SEP-7 memo keeps a plus sign",
+  "uri": "web+stellar:pay?destination=GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H&amount=7&asset_code=USDC&asset_issuer=GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN&memo=A+B&memo_type=MEMO_TEXT",
+  "draft": {
+   "n": "1500",
+   "a": "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H",
+   "m": "7",
+   "e": "A+B"
   }
  },
  {

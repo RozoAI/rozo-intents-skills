@@ -346,7 +346,7 @@ function params(query) {
         let v;
         try {
             k = decodeURIComponent(part.slice(0, i));
-            v = decodeURIComponent(part.slice(i + 1).replace(/\+/g, " "));
+            v = decodeURIComponent(part.slice(i + 1));
         }
         catch {
             return null;
@@ -441,7 +441,8 @@ function parseSolanaPay(rest, raw) {
     if (!onlyKeys(p, ["amount", "spl-token", "label", "message"]))
         return refuse("malformed");
     const mint = p.get("spl-token");
-    if (mint === undefined && p.has("amount"))
+    // Without spl-token the code asks for SOL, with or without an amount.
+    if (mint === undefined)
         return refuse("unsupported_token", "SOL");
     if (mint !== undefined && mint === SOLANA_USDT)
         return refuse("unsupported_token", "USDT");
@@ -455,7 +456,8 @@ function parseSolanaPay(rest, raw) {
         type: "solana-pay",
         address: r.address,
         chainId: 900,
-        ...(mint !== undefined ? { token: "USDC", tokenAddress: mint } : {}),
+        token: "USDC",
+        tokenAddress: mint,
         ...(amount !== undefined ? { amount, tokenAmount: r.tokenAmount } : {}),
         ...(p.has("label") ? { label: p.get("label") } : {}),
         ...(p.has("message") ? { message: p.get("message") } : {}),

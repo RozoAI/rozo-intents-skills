@@ -71,6 +71,7 @@ Determine the user's intent and load the matching sub-skill:
 **Rules:**
 1. If the user mentions sending/paying → route to `send-payment` (it handles QR parsing internally)
 2. If the user shares a QR code WITHOUT mentioning payment → route to `parse-qr` first, then offer to send
+   A code the parser refuses is never paid, and never rebuilt by hand as a plain transfer.
 3. If the user asks about balance before sending → route to `check-balance`, then continue to `send-payment` if they want to pay
 4. If ambiguous, ask the user what they'd like to do
 
@@ -127,7 +128,7 @@ Shared Node.js scripts in `scripts/dist/` (run with plain `node`):
 | `check-stellar-trustline.js` | Verify asset trustline (USDC/EURC/USDT0) on Stellar G-wallets |
 | `create-payment.js` | Create a payment (or dryrun for fee estimate) via Rozo API |
 | `get-payment.js` | Get payment status by ID, tx hash, or address+memo |
-| `parse-qr.js` | Parse payment QR code URIs (EIP-681, Solana Pay, Stellar URI) |
+| `parse-qr.js` | Parse payment QR code URIs (EIP-681, Solana Pay, Stellar URI); refuses unsupported codes with a final reason |
 | `chains.js` | Shared chain/token config (imported by other scripts) |
 
 ## Shared Resources

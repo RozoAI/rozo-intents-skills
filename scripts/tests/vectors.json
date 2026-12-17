@@ -1,0 +1,272 @@
+[
+ {
+  "name": "EIP-681 USDC on Base",
+  "uri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0x1111111111111111111111111111111111111111&uint256=5000000",
+  "draft": {
+   "n": "8453",
+   "a": "0x1111111111111111111111111111111111111111",
+   "m": "5"
+  }
+ },
+ {
+  "name": "EIP-681 pay- prefix",
+  "uri": "ethereum:pay-0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0x1111111111111111111111111111111111111111&uint256=5e6",
+  "draft": {
+   "n": "8453",
+   "a": "0x1111111111111111111111111111111111111111",
+   "m": "5"
+  }
+ },
+ {
+  "name": "EIP-681 USDC on Ethereum without chain",
+  "uri": "ethereum:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48/transfer?address=0x1111111111111111111111111111111111111111&uint256=1230000",
+  "draft": {
+   "n": "1",
+   "a": "0x1111111111111111111111111111111111111111",
+   "m": "1.23"
+  }
+ },
+ {
+  "name": "EIP-681 USDC on BNB Chain has 18 decimals",
+  "uri": "ethereum:0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d@56/transfer?address=0x1111111111111111111111111111111111111111&uint256=2e18",
+  "draft": {
+   "n": "56",
+   "a": "0x1111111111111111111111111111111111111111",
+   "m": "2"
+  }
+ },
+ {
+  "name": "EIP-681 without amount",
+  "uri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0x1111111111111111111111111111111111111111",
+  "draft": {
+   "n": "8453",
+   "a": "0x1111111111111111111111111111111111111111"
+  }
+ },
+ {
+  "name": "EIP-681 plain address with chain",
+  "uri": "ethereum:0x1111111111111111111111111111111111111111@8453",
+  "draft": {
+   "n": "8453",
+   "a": "0x1111111111111111111111111111111111111111"
+  }
+ },
+ {
+  "name": "EIP-681 plain address without chain keeps the network open",
+  "uri": "ethereum:0x1111111111111111111111111111111111111111",
+  "draft": {
+   "a": "0x1111111111111111111111111111111111111111"
+  }
+ },
+ {
+  "name": "EIP-681 unknown token contract",
+  "uri": "ethereum:0x2222222222222222222222222222222222222222@8453/transfer?address=0x1111111111111111111111111111111111111111&uint256=5000000",
+  "refuse": "unknown_token"
+ },
+ {
+  "name": "EIP-681 token of another network",
+  "uri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@1/transfer?address=0x1111111111111111111111111111111111111111&uint256=5000000",
+  "refuse": "wrong_network"
+ },
+ {
+  "name": "EIP-681 USDT",
+  "uri": "ethereum:0xdac17f958d2ee523a2206206994597c13d831ec7@1/transfer?address=0x1111111111111111111111111111111111111111&uint256=5000000",
+  "refuse": "unsupported_token"
+ },
+ {
+  "name": "EIP-681 approve",
+  "uri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/approve?address=0x1111111111111111111111111111111111111111&uint256=5000000",
+  "refuse": "contract_call"
+ },
+ {
+  "name": "EIP-681 other function",
+  "uri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/increaseAllowance?address=0x1111111111111111111111111111111111111111&uint256=5",
+  "refuse": "contract_call"
+ },
+ {
+  "name": "EIP-681 transfer with extra call data",
+  "uri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0x1111111111111111111111111111111111111111&uint256=5000000&bytes=0xdead",
+  "refuse": "contract_call"
+ },
+ {
+  "name": "EIP-681 transfer with native value",
+  "uri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0x1111111111111111111111111111111111111111&uint256=5000000&value=1",
+  "refuse": "contract_call"
+ },
+ {
+  "name": "EIP-681 repeated recipient",
+  "uri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0x1111111111111111111111111111111111111111&address=0x2222222222222222222222222222222222222222&uint256=5000000",
+  "refuse": "malformed"
+ },
+ {
+  "name": "EIP-681 native coin",
+  "uri": "ethereum:0x1111111111111111111111111111111111111111@8453?value=1e18",
+  "refuse": "unsupported_token"
+ },
+ {
+  "name": "EIP-681 unsupported chain",
+  "uri": "ethereum:0x1111111111111111111111111111111111111111@10?value=1",
+  "refuse": "unsupported_network"
+ },
+ {
+  "name": "EIP-681 ENS name",
+  "uri": "ethereum:vitalik.eth@1",
+  "refuse": "malformed"
+ },
+ {
+  "name": "EIP-681 recipient is the token contract",
+  "uri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&uint256=5000000",
+  "refuse": "blocked"
+ },
+ {
+  "name": "EIP-681 amount is zero",
+  "uri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0x1111111111111111111111111111111111111111&uint256=0",
+  "refuse": "amount"
+ },
+ {
+  "name": "EIP-681 bad checksum",
+  "uri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0x833589fcd6eDb6E08f4c7C32D4f71b54bdA02913&uint256=5000000",
+  "refuse": "invalid_address"
+ },
+ {
+  "name": "Solana Pay USDC",
+  "uri": "solana:AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9?amount=1.5&spl-token=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&label=Shop&message=Order%2012",
+  "draft": {
+   "n": "900",
+   "a": "AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9",
+   "m": "1.5"
+  }
+ },
+ {
+  "name": "Solana Pay without amount",
+  "uri": "solana:AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9?spl-token=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "draft": {
+   "n": "900",
+   "a": "AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9"
+  }
+ },
+ {
+  "name": "Solana Pay reference",
+  "uri": "solana:AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9?amount=1&spl-token=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&reference=AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9",
+  "refuse": "reference"
+ },
+ {
+  "name": "Solana Pay two references",
+  "uri": "solana:AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9?amount=1&spl-token=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&reference=AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9&reference=AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9",
+  "refuse": "reference"
+ },
+ {
+  "name": "Solana Pay memo",
+  "uri": "solana:AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9?amount=1&spl-token=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&memo=1234",
+  "refuse": "memo"
+ },
+ {
+  "name": "Solana Pay transaction request",
+  "uri": "solana:https%3A%2F%2Fexample.com%2Fpay",
+  "refuse": "special"
+ },
+ {
+  "name": "Solana Pay transaction request, plain",
+  "uri": "solana:https://example.com/pay",
+  "refuse": "special"
+ },
+ {
+  "name": "Solana Pay unknown mint",
+  "uri": "solana:AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9?amount=1&spl-token=AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9",
+  "refuse": "unknown_token"
+ },
+ {
+  "name": "Solana Pay USDT",
+  "uri": "solana:AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9?amount=1&spl-token=Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+  "refuse": "unsupported_token"
+ },
+ {
+  "name": "Solana Pay SOL",
+  "uri": "solana:AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9?amount=1",
+  "refuse": "unsupported_token"
+ },
+ {
+  "name": "Solana Pay unknown parameter",
+  "uri": "solana:AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9?amount=1&spl-token=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&redirect=x",
+  "refuse": "malformed"
+ },
+ {
+  "name": "Solana Pay too many decimals",
+  "uri": "solana:AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9?amount=1.1234567&spl-token=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "refuse": "amount"
+ },
+ {
+  "name": "SEP-7 USDC with text memo",
+  "uri": "web+stellar:pay?destination=GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H&amount=7&asset_code=USDC&asset_issuer=GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN&memo=12345&memo_type=MEMO_TEXT",
+  "draft": {
+   "n": "1500",
+   "a": "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H",
+   "m": "7",
+   "e": "12345"
+  }
+ },
+ {
+  "name": "SEP-7 USDC without memo",
+  "uri": "web+stellar:pay?destination=GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H&amount=7&asset_code=USDC&asset_issuer=GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+  "draft": {
+   "n": "1500",
+   "a": "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H",
+   "m": "7"
+  }
+ },
+ {
+  "name": "SEP-7 fake issuer",
+  "uri": "web+stellar:pay?destination=GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H&amount=7&asset_code=USDC&asset_issuer=GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H",
+  "refuse": "unknown_token"
+ },
+ {
+  "name": "SEP-7 USDC without issuer",
+  "uri": "web+stellar:pay?destination=GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H&amount=7&asset_code=USDC",
+  "refuse": "unknown_token"
+ },
+ {
+  "name": "SEP-7 XLM",
+  "uri": "web+stellar:pay?destination=GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H&amount=7",
+  "refuse": "unsupported_token"
+ },
+ {
+  "name": "SEP-7 id memo",
+  "uri": "web+stellar:pay?destination=GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H&amount=7&asset_code=USDC&asset_issuer=GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN&memo=1&memo_type=MEMO_ID",
+  "refuse": "memo"
+ },
+ {
+  "name": "SEP-7 callback",
+  "uri": "web+stellar:pay?destination=GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H&amount=7&asset_code=USDC&asset_issuer=GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN&callback=url%3Ahttps%3A%2F%2Fexample.com",
+  "refuse": "special"
+ },
+ {
+  "name": "SEP-7 transaction",
+  "uri": "web+stellar:tx?xdr=AAAA",
+  "refuse": "contract_call"
+ },
+ {
+  "name": "SEP-7 test network",
+  "uri": "web+stellar:pay?destination=GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H&amount=7&asset_code=USDC&asset_issuer=GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN&network_passphrase=Test%20SDF%20Network%20%3B%20September%202015",
+  "refuse": "unsupported_network"
+ },
+ {
+  "name": "Bitcoin address",
+  "uri": "bitcoin:bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh?amount=0.01",
+  "refuse": "unsupported_network"
+ },
+ {
+  "name": "BitPay invoice in a bitcoin code",
+  "uri": "bitcoin:?r=https://bitpay.com/i/AbC123",
+  "refuse": "special"
+ },
+ {
+  "name": "WalletConnect pairing",
+  "uri": "wc:abc@2?relay-protocol=irn&symKey=0",
+  "refuse": "special"
+ },
+ {
+  "name": "TRON",
+  "uri": "tron:TJRabPrwbZy45sbavfcjinPJC18kjpRTv8?amount=1",
+  "refuse": "unsupported_network"
+ }
+]

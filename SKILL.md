@@ -68,7 +68,7 @@ Both thresholds in `version.json` ship at zero. Always obtain a fresh dry-run qu
 | `check-balance.js` | check-balance, send-payment | Fetch wallet balances (auto-detects chain from address) |
 | `create-payment.js` | send-payment | Create payment or dryrun for fee estimate |
 | `get-payment.js` | payment-status, send-payment | Poll payment status by ID, tx hash, or address+memo |
-| `parse-qr.js` | parse-qr, send-payment | Parse EIP-681, Solana Pay, Stellar URI, plain addresses |
+| `parse-qr.js` | parse-qr, send-payment | Parse EIP-681, Solana Pay, Stellar URI, plain addresses; refuse unsupported codes with a final reason |
 | `check-stellar-trustline.js` | send-payment | Verify USDC/EURC/USDT0 trustline on Stellar G-wallets |
 | `chains.js` | (shared) | Chain IDs, token addresses, decimals |
 
